@@ -2,6 +2,7 @@
 import PageHeader from "@/components/common/PageHeader.vue";
 import DeleteItemModal from "@/components/DeleteItemModal.vue";
 import PercentManageModal from "@/components/product/PercentManageModal.vue";
+import PublishedManageModal from "@/components/product/PublishedManageModal.vue";
 import TableActions from "@/components/TableActions.vue";
 import { useProducts, type ProductListItem } from "@/composables/products";
 import { EActions, type Header, type TableAction } from "@/composables/table";
@@ -20,6 +21,7 @@ import { useRouter } from "vue-router";
 
 const deletingProduct = ref<DeleteItem | null>(null);
 const changeDiscountProduct = ref<ProductListItem | null>(null);
+const changePublishedProduct = ref<ProductListItem | null>(null);
 
 const { t } = useI18n();
 const { products, loading, getProducts } = useProducts();
@@ -53,6 +55,12 @@ const headers = computed<Header[]>(() => [
   {
     title: t("common.discount") + " %",
     key: "discount",
+    align: "center",
+    sortable: false,
+  },
+  {
+    title: t("common.published") + " %",
+    key: "published",
     align: "center",
     sortable: false,
   },
@@ -95,6 +103,12 @@ const actions = computed<TableAction[]>(() => [
     label: t("common.discount"),
     color: "secondary",
   },
+  // {
+  //   action: EActions.changePublished,
+  //   icon: GLOBE_ICON,
+  //   label: t("common.published"),
+  //   color: "secondary",
+  // },
   {
     action: EActions.delete,
     icon: DELETE_ICON,
@@ -134,6 +148,14 @@ const changeProductDiscountHandler = () => {
   changeDiscountProduct.value = null;
   getProducts();
 };
+
+const changePublished = (item: ProductListItem) => {
+  changePublishedProduct.value = item;
+};
+const changeProductPublishedHandler = () => {
+  changePublishedProduct.value = null;
+  getProducts();
+};
 </script>
 
 <template>
@@ -158,6 +180,14 @@ const changeProductDiscountHandler = () => {
           <template #item.category="{ item }">
             {{ item.category?.title || "" }}
           </template>
+          <template #item.published="{ item }">
+            {{ item.published ? t("common.yes") : t("common.no") }}
+            <v-btn variant="text" size="small" @click="changePublished(item)">
+              <v-icon>{{
+                item.published ? "mdi-earth-off" : "mdi-earth"
+              }}</v-icon>
+            </v-btn>
+          </template>
           <template #item.actions="{ item }">
             <TableActions
               :actions="actions"
@@ -166,6 +196,7 @@ const changeProductDiscountHandler = () => {
               @changeDiscount="changeDiscount(item)"
             />
           </template>
+          <!-- @changePublished="changePublished(item)" -->
         </v-data-table>
       </v-card>
     </div>
@@ -177,6 +208,15 @@ const changeProductDiscountHandler = () => {
       :current-percent="changeDiscountProduct.discount"
       @change="changeProductDiscountHandler"
       @close="changeDiscountProduct = null"
+    />
+
+    <PublishedManageModal
+      v-if="changePublishedProduct?.id"
+      :id="changePublishedProduct.id"
+      :open="!!changePublishedProduct"
+      :current-published="changePublishedProduct.published"
+      @change="changeProductPublishedHandler"
+      @close="changePublishedProduct = null"
     />
 
     <DeleteItemModal

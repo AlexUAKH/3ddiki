@@ -59,6 +59,7 @@ export type ProductMinAggregateOutputType = {
   sizeZ: number | null
   rate: number | null
   discount: number | null
+  published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +75,7 @@ export type ProductMaxAggregateOutputType = {
   sizeZ: number | null
   rate: number | null
   discount: number | null
+  published: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -89,6 +91,7 @@ export type ProductCountAggregateOutputType = {
   sizeZ: number
   rate: number
   discount: number
+  published: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -128,6 +131,7 @@ export type ProductMinAggregateInputType = {
   sizeZ?: true
   rate?: true
   discount?: true
+  published?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -143,6 +147,7 @@ export type ProductMaxAggregateInputType = {
   sizeZ?: true
   rate?: true
   discount?: true
+  published?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -158,6 +163,7 @@ export type ProductCountAggregateInputType = {
   sizeZ?: true
   rate?: true
   discount?: true
+  published?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -260,6 +266,7 @@ export type ProductGroupByOutputType = {
   sizeZ: number
   rate: number
   discount: number
+  published: boolean
   createdAt: Date
   updatedAt: Date
   _count: ProductCountAggregateOutputType | null
@@ -298,6 +305,7 @@ export type ProductWhereInput = {
   sizeZ?: Prisma.IntFilter<"Product"> | number
   rate?: Prisma.FloatFilter<"Product"> | number
   discount?: Prisma.IntFilter<"Product"> | number
+  published?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   favorites?: Prisma.FavoriteListRelationFilter
@@ -317,6 +325,7 @@ export type ProductOrderByWithRelationInput = {
   sizeZ?: Prisma.SortOrder
   rate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   favorites?: Prisma.FavoriteOrderByRelationAggregateInput
@@ -339,6 +348,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   sizeZ?: Prisma.IntFilter<"Product"> | number
   rate?: Prisma.FloatFilter<"Product"> | number
   discount?: Prisma.IntFilter<"Product"> | number
+  published?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   favorites?: Prisma.FavoriteListRelationFilter
@@ -358,6 +368,7 @@ export type ProductOrderByWithAggregationInput = {
   sizeZ?: Prisma.SortOrder
   rate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProductCountOrderByAggregateInput
@@ -381,6 +392,7 @@ export type ProductScalarWhereWithAggregatesInput = {
   sizeZ?: Prisma.IntWithAggregatesFilter<"Product"> | number
   rate?: Prisma.FloatWithAggregatesFilter<"Product"> | number
   discount?: Prisma.IntWithAggregatesFilter<"Product"> | number
+  published?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
 }
@@ -394,6 +406,7 @@ export type ProductCreateInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
@@ -413,6 +426,7 @@ export type ProductUncheckedCreateInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
@@ -429,6 +443,7 @@ export type ProductUpdateInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
@@ -448,6 +463,7 @@ export type ProductUncheckedUpdateInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
@@ -466,6 +482,7 @@ export type ProductCreateManyInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -479,6 +496,7 @@ export type ProductUpdateManyMutationInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -494,6 +512,7 @@ export type ProductUncheckedUpdateManyInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -529,6 +548,7 @@ export type ProductCountOrderByAggregateInput = {
   sizeZ?: Prisma.SortOrder
   rate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -555,6 +575,7 @@ export type ProductMaxOrderByAggregateInput = {
   sizeZ?: Prisma.SortOrder
   rate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -570,6 +591,7 @@ export type ProductMinOrderByAggregateInput = {
   sizeZ?: Prisma.SortOrder
   rate?: Prisma.SortOrder
   discount?: Prisma.SortOrder
+  published?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -688,6 +710,7 @@ export type ProductCreateWithoutCategoryInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
@@ -705,6 +728,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
@@ -752,6 +776,7 @@ export type ProductScalarWhereInput = {
   sizeZ?: Prisma.IntFilter<"Product"> | number
   rate?: Prisma.FloatFilter<"Product"> | number
   discount?: Prisma.IntFilter<"Product"> | number
+  published?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
 }
@@ -765,6 +790,7 @@ export type ProductCreateWithoutReviewsInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
@@ -783,6 +809,7 @@ export type ProductUncheckedCreateWithoutReviewsInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
@@ -814,6 +841,7 @@ export type ProductUpdateWithoutReviewsInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
@@ -832,6 +860,7 @@ export type ProductUncheckedUpdateWithoutReviewsInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
@@ -847,6 +876,7 @@ export type ProductCreateWithoutVariantsInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
@@ -865,6 +895,7 @@ export type ProductUncheckedCreateWithoutVariantsInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
@@ -896,6 +927,7 @@ export type ProductUpdateWithoutVariantsInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
@@ -914,6 +946,7 @@ export type ProductUncheckedUpdateWithoutVariantsInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
@@ -929,6 +962,7 @@ export type ProductCreateWithoutFavoritesInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
@@ -947,6 +981,7 @@ export type ProductUncheckedCreateWithoutFavoritesInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
@@ -978,6 +1013,7 @@ export type ProductUpdateWithoutFavoritesInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
@@ -996,6 +1032,7 @@ export type ProductUncheckedUpdateWithoutFavoritesInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
@@ -1012,6 +1049,7 @@ export type ProductCreateManyCategoryInput = {
   sizeZ?: number
   rate?: number
   discount?: number
+  published?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1025,6 +1063,7 @@ export type ProductUpdateWithoutCategoryInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
@@ -1042,6 +1081,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
@@ -1059,6 +1099,7 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   sizeZ?: Prisma.IntFieldUpdateOperationsInput | number
   rate?: Prisma.FloatFieldUpdateOperationsInput | number
   discount?: Prisma.IntFieldUpdateOperationsInput | number
+  published?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1123,6 +1164,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   sizeZ?: boolean
   rate?: boolean
   discount?: boolean
+  published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   favorites?: boolean | Prisma.Product$favoritesArgs<ExtArgs>
@@ -1143,6 +1185,7 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   sizeZ?: boolean
   rate?: boolean
   discount?: boolean
+  published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.ProductCategoryDefaultArgs<ExtArgs>
@@ -1159,6 +1202,7 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   sizeZ?: boolean
   rate?: boolean
   discount?: boolean
+  published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.ProductCategoryDefaultArgs<ExtArgs>
@@ -1175,11 +1219,12 @@ export type ProductSelectScalar = {
   sizeZ?: boolean
   rate?: boolean
   discount?: boolean
+  published?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "categoryId" | "description" | "weight" | "sizeX" | "sizeY" | "sizeZ" | "rate" | "discount" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "categoryId" | "description" | "weight" | "sizeX" | "sizeY" | "sizeZ" | "rate" | "discount" | "published" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   favorites?: boolean | Prisma.Product$favoritesArgs<ExtArgs>
   reviews?: boolean | Prisma.Product$reviewsArgs<ExtArgs>
@@ -1213,6 +1258,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     sizeZ: number
     rate: number
     discount: number
+    published: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["product"]>
@@ -1652,6 +1698,7 @@ export interface ProductFieldRefs {
   readonly sizeZ: Prisma.FieldRef<"Product", 'Int'>
   readonly rate: Prisma.FieldRef<"Product", 'Float'>
   readonly discount: Prisma.FieldRef<"Product", 'Int'>
+  readonly published: Prisma.FieldRef<"Product", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
 }

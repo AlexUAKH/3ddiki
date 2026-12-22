@@ -50,6 +50,7 @@ export type ProductType = {
   favorite: boolean;
   reviews: Review[];
   discount: number;
+  published: boolean;
 };
 export type ProductListItem = Omit<
   ProductType,
@@ -105,6 +106,10 @@ export const useProducts = () => {
     return $http.patch(`${PRODUCT_API}/${id}/change-discount`, data);
   };
 
+  const changeProductPublished = (id: number, data: { published: boolean }) => {
+    return $http.patch(`${PRODUCT_API}/${id}/change-published`, data);
+  };
+
   const getProductVariants = (productId: number) => {
     return $http.get(PRODUCT_VARIANT_API(productId));
   };
@@ -133,6 +138,7 @@ export const useProducts = () => {
     createProduct,
     updateProduct,
     changeProductDiscount,
+    changeProductPublished,
     getProductVariant,
     getProductVariants,
     createProductVariant,

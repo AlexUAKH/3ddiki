@@ -10,6 +10,7 @@ export enum EActions {
   edit = "edit",
   delete = "delete",
   changeDiscount = "changeDiscount",
+  changePublished = "changePublished",
   sendVerificationEmail = "sendVerificationEmail",
 }
 

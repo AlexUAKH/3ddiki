@@ -205,16 +205,17 @@ model Favorite {
 }
 
 model Product {
-  id          Int    @id @default(autoincrement())
-  name        String @map("name")
-  categoryId  Int    @map("category_id")
-  description String @default("") @map("description")
-  weight      Int    @default(0) @map("weight") // in grams
-  sizeX       Int    @default(0) @map("size_x") // in cm
-  sizeY       Int    @default(0) @map("size_y") // in cm
-  sizeZ       Int    @default(0) @map("size_z") // in cm
-  rate        Float  @default(0) @map("rate")
-  discount    Int    @default(0) @map("discount") // in percents
+  id          Int     @id @default(autoincrement())
+  name        String  @map("name")
+  categoryId  Int     @map("category_id")
+  description String  @default("") @map("description")
+  weight      Int     @default(0) @map("weight") // in grams
+  sizeX       Int     @default(0) @map("size_x") // in cm
+  sizeY       Int     @default(0) @map("size_y") // in cm
+  sizeZ       Int     @default(0) @map("size_z") // in cm
+  rate        Float   @default(0) @map("rate")
+  discount    Int     @default(0) @map("discount") // in percents
+  published   Boolean @default(false) @map("published")
 
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")

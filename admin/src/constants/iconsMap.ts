@@ -15,5 +15,7 @@ export const USER_PROFILE_ICON = "mdi-account";
 export const DELETE_ICON = "mdi-trash-can-outline";
 export const EDIT_ICON = "mdi-pen";
 export const PERCENT_ICON = "mdi-percent-outline";
+export const GLOBE_ICON = "mdi-globe";
+export const GLOBE_OFF_ICON = "mdi-globe-off";
 export const BACK_ICON = "mdi-arrow-left-thin";
 export const EMAIL_SYNC_ICON = "mdi-email-sync-outline";

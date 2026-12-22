@@ -35,6 +35,7 @@ export class ProductsService {
         sizeX: true,
         sizeY: true,
         sizeZ: true,
+        published: true,
       },
     });
   }
@@ -67,6 +68,13 @@ export class ProductsService {
     });
   }
 
+  async updateProductPublished(id: number, published: boolean) {
+    return await this.prisma.product.update({
+      where: { id },
+      data: { published },
+    });
+  }
+
   remove(id: number) {
     return this.prisma.product.delete({ where: { id } });
   }
@@ -81,6 +89,7 @@ export class ProductsService {
         category: true,
         discount: true,
         rate: true,
+        published: true,
         variants: {
           include: {
             images: {
@@ -100,6 +109,7 @@ export class ProductsService {
 
     return res
       .filter((product) => product.variants.length)
+      .filter((product) => product.published)
       .map((product) => ({
         id: product.id,
         name: product.name,
@@ -147,7 +157,7 @@ export class ProductsService {
       id: res.id,
       name: res.name,
       description: res.description,
-
+      published: res.published,
       weight: res.weight,
       sizeX: res.sizeX,
       sizeY: res.sizeY,

@@ -229,6 +229,7 @@ export const ProductScalarFieldEnum = {
   sizeZ: 'sizeZ',
   rate: 'rate',
   discount: 'discount',
+  published: 'published',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

@@ -32,10 +32,7 @@ const { t } = useI18n();
 const { createUser, updateUser } = useUsers();
 
 const name = useField<string>("name", { required: true, min: minNameLength });
-const lastName = useField<string>("lastName", {
-  required: true,
-  min: minNameLength,
-});
+const lastName = useField<string>("lastName", {});
 const email = useField<string>("email", { required: true, email: true });
 const role = useField<Role>("role", { required: true });
 const isEmailVerified = ref(false);
@@ -45,7 +42,7 @@ const submit = handleSubmit(async (event) => {
 
   const data: CreateUser = {
     name: name.value.value,
-    lastName: lastName.value.value,
+    lastName: lastName.value.value || "",
     email: email.value.value,
     role: role.value.value,
     isEmailVerified: isEmailVerified.value,

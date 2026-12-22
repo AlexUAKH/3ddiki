@@ -13,7 +13,7 @@ export class CreateUserDto {
   name!: string;
 
   @IsString()
-  @MinLength(3)
+  // @MinLength(3)
   lastName!: string;
 
   @IsString()

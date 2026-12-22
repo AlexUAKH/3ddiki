@@ -5,6 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import bcrypt from 'bcrypt';
+import { User } from 'generated/prisma/client';
 import { Role } from 'generated/prisma/enums';
 import { MailService } from 'src/mail.service';
 import { CreateUserDto } from '../admin/customer/dto/create-user.dto';
@@ -29,7 +30,7 @@ export class UsersService {
     });
 
     if (user) throw new NotFoundException(`User ${dto.email} already exists`);
-    let newUser;
+    let newUser: User;
 
     const password = this.generateRandomPassword();
     const hasPassword = await bcrypt.hash(password, 10);
@@ -37,7 +38,7 @@ export class UsersService {
       newUser = await this.prisma.user.create({
         data: {
           name: dto.name,
-          lastName: dto.lastName,
+          lastName: dto.lastName || '',
           email: dto.email,
           role: dto.role,
           isEmailVerified: dto.isEmailVerified,
